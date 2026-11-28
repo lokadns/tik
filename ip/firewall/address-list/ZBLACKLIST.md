@@ -30,7 +30,7 @@ Go to `/system scripts` and create a new script (i.e, zblacklist-updater)
         :delay 10;
         
         # import a new address-list and wait 3 seconds
-        /import file-name=$fileName;
+        /import file-name=$fileName verbose=yes;
         :delay 3;
         
         # unmute log
