@@ -7,7 +7,7 @@ Go to `/system scripts` and create a new script (i.e, zblacklist-updater)
 
     # Script: zblacklist-updater
 
-	# default: zblacklist.rsc // extended: zblacklist_extended.rsc
+	# default: zblacklist.rsc // trimmed: zblacklist_small.rsc
     :local url "https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc";
 	
     :local fileName "zblacklist.rsc"; #or onto your usb drive
@@ -120,11 +120,15 @@ This ZBlacklist compiled daily from 3 sources:
  2. Cinsscore.com - https://cinsscore.com/list/ci-badguys.txt
  3. Stamparam IPsum - https://github.com/stamparm/ipsum (Level 8, 7, and 6)
 
-The first time compiled these sources, it generated 17857 unique ip addresses. Small enough to be combined into a single file. Hope it stays small and firm.
+The first time compiled these sources, it generated 17857 unique ip addresses. But sometime it hits 30K ip addresses. If this to big for your RouterOS, choose the small version.
 
 **Download**: https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc
 
-### Extended Version
-ZBlacklist Extended version compiled weekly from those 3 sources above and Infoblox vextrio threat. This extended version contain nearly 30K unique ip addresses. See https://github.com/infobloxopen/threat-intelligence and their [CSV file](https://raw.githubusercontent.com/infobloxopen/threat-intelligence/refs/heads/main/indicators/combined.csv).
+### Small Version
+ZBlacklist small version compiled daily from default version above, but trimmed to 12K ip addresses.
 
-**Download**: https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist_extended.rsc
+**Download**: https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist_small.rsc
+
+### Extended Version: Infoblox
+ZBlacklist Extended version compiled once in a while following Infoblox update. This extended version contain more than 30K unique ip addresses. See https://github.com/infobloxopen/threat-intelligence and their [CSV file](https://raw.githubusercontent.com/infobloxopen/threat-intelligence/refs/heads/main/indicators/combined.csv).
+
