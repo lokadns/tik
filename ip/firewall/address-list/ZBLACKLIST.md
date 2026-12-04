@@ -6,8 +6,10 @@ StackEdit stores your files in your browser, which means all your files are auto
 Go to `/system scripts` and create a new script (i.e, zblacklist-updater)
 
     # Script: zblacklist-updater
-    
-    :local url "https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc";    
+
+	# default: zblacklist.rsc // extended: zblacklist_extended.rsc
+    :local url "https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc";
+	
     :local fileName "zblacklist.rsc"; #or onto your usb drive
     :local isError false;
     
@@ -17,7 +19,7 @@ Go to `/system scripts` and create a new script (i.e, zblacklist-updater)
     } on-error {
         :set isError true;
     }
-    :delay 2s;
+    :delay 10;
     
     if ($isError=true) do={
         :log warning "Fetch $addressListName failed!";
@@ -27,16 +29,14 @@ Go to `/system scripts` and create a new script (i.e, zblacklist-updater)
         
         # remove old address-list using timeout (no logs) and wait 10 seconds
         /ip firewall address-list set [find list=ZBlacklist && comment!=manual] timeout=00:00:02
-        :delay 10;
+        :delay 30;
         
         # import a new address-list and wait 3 seconds
         /import file-name=$fileName verbose=yes;
-        :delay 3;
+        :delay 5;
         
         # unmute log
-        /system/logging/set disabled=no numbers=0;
-        :delay 3;
-        
+        /system/logging/set disabled=no numbers=0;        
         :log warning "ZBlacklist has been updated!";
     }
 
@@ -93,9 +93,9 @@ If you want to open SSH or WinBox from local network and block it from the inter
 
     /ip firewall nat
     add action=dst-nat chain=dstnat comment="Blackhole XBlacklist (subnet 172.31.255.0/24)" \
-    src-address-list=XBlacklist to-addresses=172.31.255.1
+    src-address-list=XBlacklist to-addresses=172.31.255.2
 
-See step 2 above and adjust the ip-address: `to-addresses=172.31.255.1`.
+See step 2 above and adjust the ip-address: `to-addresses=172.31.255.2`.
 
 ### Diagram
 ```mermaid
