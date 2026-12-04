@@ -120,18 +120,18 @@ Guest -x Blackholed (Guest): Hmmm... why is there no response?
 # Sources
 This ZBlacklist is compiled daily from 3 sources:
 
-1. **Joshaven.com** - https://joshaven.com (Spamhaus, DShield, and Brute-force)
-2. **Cinsscore.com** - https://cinsscore.com
-3. **Stamparam IPsum** - https://github.com (Levels 8, 7, and 6)
+1. **Joshaven.com** - https://joshaven.com (spamhaus, dshield, and bruteforce)
+2. **Cinsscore.com** - https://cinsscore.com/list/ci-badguys.txt
+3. **Stamparam IPsum** - https://github.com/stamparm/ipsum (Level 8, 7, and 6)
 
 When these sources were first compiled, they generated 17,857 unique IP addresses, though the list can sometimes reach 30K IP addresses. If this is too large for your RouterOS device, choose the small version below.
 
-**Download**: [[https://githubusercontent.com](https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc)](zblacklist.rsc)
+**Download**: [zblacklist.rsc](https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc)
 
 ### Small Version
 The ZBlacklist small version is compiled daily from the default version above, trimmed randomly to 12K IP addresses.
 
-**Download**: [[https://githubusercontent.com](https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist_small.rsc)](zblacklist_small.rsc)
+**Download**: [zblacklist_small.rsc](https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist_small.rsc)
 
 ### Extended Version: Infoblox
 The ZBlacklist Extended version is compiled periodically following Infoblox updates. This extended version contains more than 30K unique IP addresses. See https://github.com/infobloxopen/threat-intelligence and their [CSV file](https://raw.githubusercontent.com/infobloxopen/threat-intelligence/refs/heads/main/indicators/combined.csv).
