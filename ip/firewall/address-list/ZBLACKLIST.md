@@ -33,7 +33,7 @@ Go to `/system scripts` and create a new script (i.e, zblacklist-updater)
         
         # import a new address-list and wait 3 seconds
         /import file-name=$fileName verbose=yes;
-        :delay 5;
+        :delay 15;
         
         # unmute log
         /system/logging/set disabled=no numbers=0;        
