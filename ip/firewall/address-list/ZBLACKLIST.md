@@ -122,9 +122,10 @@ This ZBlacklist is compiled daily from 3 sources:
 
 1. **Joshaven.com** - https://joshaven.com (spamhaus, dshield, and bruteforce)
 2. **Cinsscore.com** - https://cinsscore.com/list/ci-badguys.txt
-3. **Stamparam IPsum** - https://github.com/stamparm/ipsum (Level 8, 7, and 6)
+3. **Stamparam IPsum** - https://github.com/stamparm/ipsum (Level 7+)
+4. **AbuseIPdb.com** - https://api.abuseipdb.com/api/v2/blacklist (IP4, Confident 100%, 10000 list)
 
-When these sources were first compiled, they generated 17,857 unique IP addresses, though the list can sometimes reach 30K IP addresses. If this is too large for your RouterOS device, choose the small version below.
+When these sources were first compiled, it generated 17,857 unique IP addresses, though the list can sometimes reach 30K IP addresses. If this is too large for your RouterOS device, choose the small version below.
 
 **Download**: [zblacklist.rsc](https://raw.githubusercontent.com/lokadns/tik/refs/heads/main/ip/firewall/address-list/zblacklist.rsc)
 
